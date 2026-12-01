@@ -1,0 +1,22 @@
+name: Something is wrong
+description: The app did something it should not have
+labels: [problem]
+body:
+  - type: textarea
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what you saw instead. A picture helps.
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: DznInk version
+      description: Settings, under About
+    validations:
+      required: true
+  - type: dropdown
+    attributes:
+      label: System
+      options: [Mac (Apple Silicon), Mac (Intel), Windows, Linux]
+    validations:
+      required: true

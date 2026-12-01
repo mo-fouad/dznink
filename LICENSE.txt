@@ -1,0 +1,31 @@
+DznInk licence
+
+Copyright (c) 2026 the author of DznInk (github.com/mo-fouad). All rights reserved.
+
+1. You may install and use DznInk free of charge, on any number of computers, for
+   personal and commercial work. The designs you make with it are yours.
+
+2. You may not sell, rent or sublicense DznInk, and you may not offer copies of it
+   for download anywhere else. Point people to the official page instead:
+   https://github.com/mo-fouad/dznink
+
+3. You may not modify DznInk, take it apart to recover its source, or remove this
+   licence or the notices that ship with it, except where the law gives you that
+   right regardless of this licence.
+
+4. DznInk contains software and fonts made by others, under their own licences.
+   They are listed in NOTICES.txt, which ships with the app, and nothing here limits
+   the rights those licences give you.
+
+5. The chat in DznInk talks to Claude, a service of Anthropic, with your own API key
+   or your own Claude Code. Your use of that service is between you and Anthropic,
+   under their terms, and its cost is yours. DznInk is not made by or affiliated
+   with Anthropic, Figma or pen.dev.
+
+6. DZNINK IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+   INCLUDING THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE
+   AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY CLAIM,
+   DAMAGES OR OTHER LIABILITY, INCLUDING LOST WORK OR LOST DATA, ARISING FROM THE
+   USE OF DZNINK.
+
+7. This licence ends if you break it. Sections 4 to 6 continue after it ends.

@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DznInk: you describe it, DznInk designs it</title>
+    <meta name="description" content="A light desktop canvas where an AI agent builds designs and you watch them appear. Free for Mac, Windows and Linux." />
+    <link rel="icon" href="icon.png" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f5f5f7; --surface: #fff; --line: #e4e4e7; --ink: #1d1d1f; --muted: #6e6e73; --strong: #1d1d1f; --on: #fff; --blue: #0d99ff;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root { --bg: #141416; --surface: #222225; --line: #38383c; --ink: #f2f2f3; --muted: #9a9aa0; --strong: #f2f2f3; --on: #141416; --blue: #2ea7ff; }
+      }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 Inter, -apple-system, 'Segoe UI', Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
+      main { max-width: 1040px; margin: 0 auto; padding: 56px 24px 80px; }
+      header { display: flex; align-items: center; gap: 12px; margin-bottom: 72px; }
+      header img { width: 36px; height: 36px; border-radius: 9px; }
+      header b { font-size: 17px; }
+      header nav { margin-left: auto; display: flex; gap: 22px; font-size: 14px; }
+      a { color: inherit; }
+      nav a { color: var(--muted); text-decoration: none; }
+      nav a:hover { color: var(--ink); }
+      h1 { font-size: clamp(36px, 6vw, 60px); line-height: 1.05; letter-spacing: -0.03em; margin: 0 0 18px; max-width: 17ch; }
+      .lead { font-size: 19px; color: var(--muted); max-width: 52ch; margin: 0 0 30px; }
+      .get { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+      .button { display: inline-flex; align-items: center; height: 48px; padding: 0 22px; border-radius: 12px; background: var(--strong); color: var(--on); font-weight: 600; text-decoration: none; }
+      .get small { color: var(--muted); font-size: 13px; }
+      .shot { display: block; width: 100%; margin: 56px 0 72px; border-radius: 14px; border: 1px solid var(--line); box-shadow: 0 12px 40px rgb(0 0 0 / 0.14); }
+      h2 { font-size: 24px; letter-spacing: -0.01em; margin: 0 0 20px; }
+      .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; margin-bottom: 72px; }
+      .card { padding: 20px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); }
+      .card b { display: block; margin-bottom: 6px; }
+      .card span, .card p { color: var(--muted); font-size: 14px; margin: 0; }
+      .files { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin-bottom: 14px; }
+      .files a { display: block; padding: 18px 20px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); text-decoration: none; }
+      .files a:hover { border-color: var(--blue); }
+      .files b { display: block; }
+      .files span { color: var(--muted); font-size: 13px; }
+      .note { color: var(--muted); font-size: 13px; margin: 0 0 72px; }
+      ol { padding-left: 20px; color: var(--muted); margin: 0 0 72px; max-width: 64ch; }
+      ol b { color: var(--ink); }
+      li { margin-bottom: 10px; }
+      footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); padding-top: 24px; display: flex; flex-wrap: wrap; gap: 8px 22px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <img src="icon.png" alt="" /><b>DznInk</b>
+        <nav>
+          <a href="#download">Download</a>
+          <a href="https://github.com/mo-fouad/dznink/issues">Issues</a>
+          <a href="https://github.com/sponsors/mo-fouad">Support</a>
+        </nav>
+      </header>
+
+      <h1>You describe it, DznInk designs it.</h1>
+      <p class="lead">A light desktop canvas where Claude builds your screens and you watch them appear. Point at a layer, ask for a change, export. Free for Mac, Windows and Linux.</p>
+      <div class="get">
+        <a class="button" id="main-download" href="#download">Download DznInk</a>
+        <small id="main-note">Free. Uses your own Claude account.</small>
+      </div>
+
+      <img class="shot" src="screenshot.png" alt="The DznInk window with three phone screens an agent built, the layer list on the left and the edit panel on the right" />
+
+      <h2>What it does</h2>
+      <div class="grid">
+        <div class="card"><b>Built by an agent</b><span>Ask for a screen in plain words. Claude builds it on the canvas, and changes it when you point at a layer and ask.</span></div>
+        <div class="card"><b>You stay in control</b><span>Before and after for every request, one undo for all of it, and a lock that keeps the agent off a layer.</span></div>
+        <div class="card"><b>Fast on big files</b><span>A 29,500-layer design draws a frame in under 3 ms. The app is small and stays out of the way.</span></div>
+        <div class="card"><b>Your files</b><span>Opens .dzn and .pen files and imports Figma .fig files. Export PNG, or copy as PNG, SVG or JSX.</span></div>
+        <div class="card"><b>A style guide it follows</b><span>Colours, text styles, spacing and rules live in the file, and the agent reads them before it builds.</span></div>
+        <div class="card"><b>Private</b><span>No account, no cloud. Designs stay on your computer; requests go only to Claude, with your own key or sign-in.</span></div>
+      </div>
+
+      <h2 id="download">Download</h2>
+      <div class="files">
+        <a data-os="mac-arm64" href="https://github.com/mo-fouad/dznink/releases/latest/download/DznInk-mac-arm64.dmg"><b>Mac, Apple Silicon</b><span>M1 and later · .dmg</span></a>
+        <a data-os="mac-x64" href="https://github.com/mo-fouad/dznink/releases/latest/download/DznInk-mac-x64.dmg"><b>Mac, Intel</b><span>.dmg</span></a>
+        <a data-os="win" href="https://github.com/mo-fouad/dznink/releases/latest/download/DznInk-win-x64.exe"><b>Windows</b><span>10 and 11, 64-bit · installer</span></a>
+        <a data-os="linux" href="https://github.com/mo-fouad/dznink/releases/latest/download/DznInk-linux-x86_64.AppImage"><b>Linux</b><span>AppImage, 64-bit</span></a>
+        <a href="https://github.com/mo-fouad/dznink/releases/latest/download/DznInk-linux-amd64.deb"><b>Debian and Ubuntu</b><span>.deb, 64-bit</span></a>
+      </div>
+      <p class="note">This version is not signed yet. On a Mac, the first time you open it go to System Settings, Privacy &amp; Security, and choose "Open Anyway". On Windows choose "More info", then "Run anyway". Older versions are on the <a href="https://github.com/mo-fouad/dznink/releases">releases page</a>.</p>
+
+      <h2>Start designing</h2>
+      <ol>
+        <li><b>With Claude Code:</b> open Settings, press Connect under Claude Code, then ask Claude Code in a terminal to "build a sign-in screen in DznInk".</li>
+        <li><b>With the chat bar:</b> open Settings, paste an Anthropic API key under AI, and type in the bar at the bottom of the window. The chat runs through Claude Code, which must be installed.</li>
+      </ol>
+
+      <footer>
+        <span>DznInk is free to use, including for commercial work.</span>
+        <a href="https://github.com/mo-fouad/dznink/blob/main/LICENSE.txt">Licence</a>
+        <a href="https://github.com/mo-fouad/dznink/issues">Problems and ideas</a>
+        <a href="https://github.com/sponsors/mo-fouad">Support DznInk</a>
+        <span>Not made by or affiliated with Anthropic, Figma or pen.dev.</span>
+      </footer>
+    </main>
+    <script>
+      // The main button points at this computer's file. A Mac's chip cannot be told apart reliably,
+      // so a Mac goes to the list, where both are named.
+      const ua = navigator.userAgent
+      const os = /Windows/.test(ua) ? 'win' : /Linux|X11/.test(ua) && !/Android/.test(ua) ? 'linux' : null
+      const file = os && document.querySelector(`[data-os="${os}"]`)
+      if (file) {
+        document.getElementById('main-download').href = file.href
+        document.getElementById('main-download').textContent = `Download for ${file.querySelector('b').textContent}`
+      }
+    </script>
+  </body>
+</html>

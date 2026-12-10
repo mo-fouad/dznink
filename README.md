@@ -30,6 +30,8 @@ There are two ways to ask for a design. Both use your own Claude account; DznInk
 
 **From the chat bar in the app.** Open Settings, and under **AI** paste an Anthropic API key ("Get a key in your browser" opens the page that makes one). Then type in the bar at the bottom of the window. The chat runs through [Claude Code](https://claude.com/product/claude-code), which must be installed.
 
+The [guide](GUIDE.md) covers everything else: the chat and attachments, the Design context page, adding skills, connecting agents over MCP, and the shortcuts.
+
 ## What it does
 
 - Builds screens from a description, and changes them when you point at a layer and ask.

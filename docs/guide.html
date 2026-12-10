@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DznInk guide</title>
+    <meta name="description" content="How to install and use DznInk: the chat, attachments, Design context, skills, MCP, and shortcuts." />
+    <link rel="icon" href="icon.png" />
+    <style>
+      :root { color-scheme: light dark; --bg: #f5f5f7; --surface: #fff; --line: #e4e4e7; --ink: #1d1d1f; --muted: #6e6e73; --blue: #0d99ff; }
+      @media (prefers-color-scheme: dark) { :root { --bg: #141416; --surface: #222225; --line: #38383c; --ink: #f2f2f3; --muted: #9a9aa0; --blue: #2ea7ff; } }
+      * { box-sizing: border-box; }
+      html { scroll-padding-top: 24px; }
+      body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.6 Inter, -apple-system, 'Segoe UI', Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
+      .wrap { max-width: 1120px; margin: 0 auto; padding: 40px 24px 80px; display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 48px; }
+      header { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; }
+      header img { width: 32px; height: 32px; border-radius: 8px; }
+      header a.home { display: flex; align-items: center; gap: 12px; text-decoration: none; font-weight: 600; font-size: 16px; }
+      header nav { margin-left: auto; display: flex; gap: 22px; font-size: 14px; }
+      a { color: inherit; }
+      nav a, aside a { color: var(--muted); text-decoration: none; }
+      nav a:hover, aside a:hover { color: var(--ink); }
+      aside { position: sticky; top: 24px; align-self: start; display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
+      aside b { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 4px; }
+      article { max-width: 72ch; }
+      h1 { font-size: 40px; letter-spacing: -0.02em; line-height: 1.1; margin: 0 0 12px; }
+      h2 { font-size: 24px; letter-spacing: -0.01em; margin: 56px 0 14px; padding-top: 24px; border-top: 1px solid var(--line); }
+      h3 { font-size: 17px; margin: 28px 0 8px; }
+      p, li { color: var(--ink); }
+      ul, ol { padding-left: 22px; }
+      li { margin-bottom: 6px; }
+      code { font: 13px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--surface); border: 1px solid var(--line); border-radius: 5px; padding: 1px 5px; }
+      pre { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; overflow-x: auto; }
+      pre code { border: 0; padding: 0; background: none; }
+      table { border-collapse: collapse; width: 100%; font-size: 14px; margin: 12px 0; background: var(--surface); border-radius: 10px; overflow: hidden; }
+      th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+      th { color: var(--muted); font-weight: 600; }
+      article a { color: var(--blue); }
+      footer { grid-column: 1 / -1; color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); padding-top: 24px; display: flex; flex-wrap: wrap; gap: 8px 22px; }
+      @media (max-width: 800px) { .wrap { grid-template-columns: 1fr; } aside { position: static; } }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <a class="home" href="./"><img src="icon.png" alt="" />DznInk</a>
+        <nav>
+          <a href="./#download">Download</a>
+          <a href="guide.html">Guide</a>
+          <a href="https://github.com/mo-fouad/dznink/issues">Issues</a>
+        </nav>
+      </header>
+      <aside>
+        <b>Guide</b>
+        <a href="#install">Install</a>
+        <a href="#a-first-design">A first design</a>
+        <a href="#the-window">The window</a>
+        <a href="#the-chat">The chat</a>
+        <a href="#pointing-at-parts-and-pasting-pictures">Pointing at parts and pasting pictures</a>
+        <a href="#design-context-the-files-colours-type-and-rules">Design context: the file's colours, type and rules</a>
+        <a href="#design-skills">Design skills</a>
+        <a href="#using-dznink-from-claude-code-or-another-agent-mcp">Using DznInk from Claude Code or another agent (MCP)</a>
+        <a href="#working-on-the-canvas">Working on the canvas</a>
+        <a href="#files-pages-and-export">Files, pages and export</a>
+        <a href="#settings">Settings</a>
+        <a href="#keyboard-shortcuts">Keyboard shortcuts</a>
+        <a href="#where-things-are-kept">Where things are kept</a>
+        <a href="#when-something-goes-wrong">When something goes wrong</a>
+      </aside>
+      <article>
+        <h1>DznInk guide</h1>
+        <p>DznInk is a desktop canvas where an AI agent builds designs while you watch. You describe a screen, the agent draws it, and you look, point, adjust and export. This guide covers installing it, asking for designs, connecting other agents through MCP, adding design skills, and everything else the app does.</p>
+        <p>Version 0.2.2.</p>
+        <h2 id="install">Install</h2>
+        <h3>What you need</h3>
+        <ul><li>A Mac (Apple Silicon or Intel), Windows 10 or 11, or Linux.</li><li>For the chat inside the app: <a href="https://claude.com/product/claude-code">Claude Code</a> installed on the computer, and either an Anthropic API key or Claude Code signed in to your Claude account. DznInk has no account of its own.</li><li>To work from Claude Code or another agent instead, nothing more: DznInk serves its tools to them (see <a href="#using-dznink-from-claude-code-or-another-agent-mcp">MCP</a>).</li></ul>
+        <h3>Mac</h3>
+        <ol><li>Download <code>DznInk-mac-arm64.dmg</code> (Apple Silicon, M1 and later) or <code>DznInk-mac-x64.dmg</code> (Intel) from the <a href="https://github.com/mo-fouad/dznink/releases">releases page</a>.</li><li>Open the <code>.dmg</code> and drag DznInk into Applications.</li><li>Open DznInk. This version is not yet signed with Apple, so the first time macOS says it cannot verify the app. Open <b>System Settings → Privacy &amp; Security</b>, scroll down, and choose <b>Open Anyway</b>. It asks once.</li><li>When you first save an API key or use the chat, macOS may ask to let DznInk use <b>"DznInk Safe Storage"</b> in your keychain. Choose <b>Always Allow</b>. (Because the app is not signed, each new version asks once again.)</li></ol>
+        <p>To update, download the new version and replace the app in Applications. Your files, settings and added skills stay.</p>
+        <h3>Windows</h3>
+        <p>Run <code>DznInk-win-x64.exe</code>. Windows shows "Windows protected your PC" because the installer is not signed yet: choose <b>More info</b>, then <b>Run anyway</b>.</p>
+        <h3>Linux</h3>
+        <p>Use the AppImage (<code>chmod +x</code>, then run it) or install the <code>.deb</code> on Debian and Ubuntu.</p>
+        <p>On Windows and Linux, shortcuts use Ctrl where this guide says ⌘, and the menu shows while Alt is held.</p>
+        <h2 id="a-first-design">A first design</h2>
+        <ol><li>Open DznInk. A <b>Welcome</b> tab offers <b>New file</b>, <b>Open…</b>, a few ideas to ask for, and your recent files. Choose <b>New file</b>.</li><li>Open <b>Settings</b> (the gear at the top right, or ⌘,). Under <b>AI → Claude</b>, paste an Anthropic API key (<b>Get a key in your browser</b> opens the page that makes one), or leave it empty to use the sign-in of the Claude Code on your computer.</li><li>Type in the bar at the bottom of the window, for example: <i>A sign-in screen for a yoga studio app, calm and light</i>. Press Return.</li><li>Watch the canvas. The agent first agrees a small style guide with you if the file has none (it asks for a primary colour and what the product is), then builds the screen, then checks it.</li><li>When it is done, a bar at the top offers <b>Before</b> and <b>After</b> (B switches), <b>Undo all</b> and <b>Keep</b>.</li><li>Save with ⌘S. Files are <code>.dzn</code>.</li></ol>
+        <h2 id="the-window">The window</h2>
+        <ul><li><b>Top left</b>: your open files as tabs, and under them the open file's pages as tabs. The first entry on the page line, with the palette icon, is <b>Design context</b>.</li><li><b>Under that</b>: the layers button (the layer list, ⌘\).</li><li><b>Top right</b>: the edit panel (⌥⌘\) and Settings.</li><li><b>Bottom</b>: the chat bar, and the zoom control at the right.</li><li>The window follows the system's light or dark look; Settings can force one.</li></ul>
+        <h2 id="the-chat">The chat</h2>
+        <p>The bar at the bottom asks an agent to build or change the design. It runs through the Claude Code installed on your computer, with your API key or Claude Code's own sign-in. The agent can only use DznInk's tools: it cannot read your other files or run anything.</p>
+        <ul><li><b>Ask</b>: type and press Return. Shift+Return makes a new line.</li><li><b>While it works</b> the bar shows the current step ("Building "02 Home" · step 3"). The view follows the screen it is changing; pan or zoom and it stays where you are, and a chip at the edge of the canvas takes you back. <b>Following</b> in the bar turns this on and off.</li><li><b>Stop</b> (the square in the send button) interrupts it. What it already built stays.</li><li><b>The conversation</b>: ⌥⌘A or the speech-bubble button opens it above the bar. It also opens when a request ends, since the answer may hold a question. The pencil button starts a new conversation.</li><li><b>Before and after</b>: after each request, the bar at the top of the canvas shows the design before and after (B switches). <b>Undo all</b> takes back everything that request did, <b>Keep</b> keeps it. Everything one request did is a single undo step (⌘Z).</li><li><b>One file each</b>: a request works on the file that was in view when you sent it, even if you switch tabs, and cannot touch another file. Each file keeps its own conversation. One request runs at a time across the app.</li><li><b>"This"</b>: what you select is what "this" means in your message ("make this darker"). For several things, or things on other screens and pages, attach them (next section).</li></ul>
+        <p>Good requests name the screen and what matters: <i>Add a profile screen after Home, same style, with an avatar, stats and a settings list.</i> You can also name a skill: <i>Use the editorial skill for a landing page.</i></p>
+        <h2 id="pointing-at-parts-and-pasting-pictures">Pointing at parts and pasting pictures</h2>
+        <p>A message can carry parts of the design and pictures, shown as chips above the text.</p>
+        <ul><li><b>Attach a part</b>: select a layer or a screen. A faint <b>+ name</b> chip appears above the text; click it. Or press <b>⇧⌘A</b>, or right-click the layer and choose <b>Add to chat</b>. Attached parts stay when you select something else, so you can gather parts from different screens and pages. On the canvas they are outlined in blue with a paperclip.</li><li><b>Paste a picture</b>: copy a screenshot or image and press ⌘V in the chat's text field. It shows as a thumbnail chip. (Text on the clipboard still pastes as text.)</li><li><b>Remove</b> one with its ✕. Click a part's chip to go to it.</li><li><b>Limits</b>: 8 parts and 6 pictures per message; a picture may be up to 20 MB.</li><li><b>What the agent gets</b>: each part's name, screen and page, and a picture of it as it is now; each pasted picture as an image. With parts attached, they are what "this" and "it" mean.</li><li><b>After sending</b>, the chips move onto your message in the conversation as small tags. Click a part's tag to go to it.</li><li><b>Pictures are for looking at.</b> "Make the cards look like this screenshot" works: the agent rebuilds what it sees with layers. Placing the picture itself in the design is not supported yet.</li></ul>
+        <p>Each file has its own row of attachments. A part that is deleted leaves the row.</p>
+        <h2 id="design-context-the-files-colours-type-and-rules">Design context: the file's colours, type and rules</h2>
+        <p>Every file can hold a style guide that the agent follows: colours, text styles, spacing, corner radii, components, a short brief and rules. Open it with <b>⇧⌘\</b>, <b>View → Design Context</b>, or the palette entry at the start of the page line. It shows in place of the canvas; Esc or a page tab goes back.</p>
+        <ul><li><b>Colours</b>: pick a <b>Primary</b> colour and DznInk works out its shades (<code>primary-50</code> to <code>primary-900</code>), the text colour that reads on it, and the background, surface, text, muted and border colours that go with it, in light and dark. Add a <b>Secondary</b> and an <b>Accent</b> the same way. Nothing is saved until <b>Use these colours</b>; <b>Undo pick</b> drops a pick.</li><li><b>How they share a screen</b>: the <b>60 · 30 · 10</b> bar sets which colours cover the biggest, middle and smallest share of a screen. The agent builds in those shares.</li><li><b>Type, spacing and radii</b>: the sizes the agent uses for what it builds next. Screens already drawn keep their own.</li><li><b>Components</b>: the file's components; click one to go to it.</li><li><b>Brief and rules</b>: the product, who it is for, the tone, and rules such as "Buttons are 48 high". Edit, reorder, add or delete them.</li><li><b>Show screens</b> opens a live preview of the colours being picked: a sample dashboard, or one of your own screens.</li><li><b>Select a token and ask</b>: selecting a colour or style puts it in the chat bar, so <i>make this warmer</i> changes that token.</li></ul>
+        <p>If a file has screens but no guide, ask the agent to make one: it starts from what the screens already use.</p>
+        <h2 id="design-skills">Design skills</h2>
+        <p>Skills are written design know-how the agent reads before it builds. They make the results more deliberate: clearer hierarchy, better spacing, type and colour.</p>
+        <h3>Built in</h3>
+        <p>DznInk ships with eight, always on:</p>
+        <table><thead><tr><th>Skill</th><th>For</th></tr></thead><tbody><tr><td><code>craft</code></td><td>Hierarchy, spacing, type and colour: read first for any screen</td></tr><tr><td><code>mobile-app</code></td><td>Phone screens</td></tr><tr><td><code>dashboard</code></td><td>Data-heavy screens</td></tr><tr><td><code>landing-page</code></td><td>Marketing pages</td></tr><tr><td><code>forms</code></td><td>Sign-in, sign-up, settings, checkout</td></tr><tr><td><code>minimal</code>, <code>editorial</code>, <code>bold</code></td><td>Three looks to ask for by name</td></tr></tbody></table>
+        <p>The agent picks them by itself. To ask for one, name it: <i>a pricing page in the bold style</i>, or <i>use the editorial skill</i>.</p>
+        <h3>Adding skills</h3>
+        <p>Open <b>Settings → Skills</b>.</p>
+        <ul><li><b>Add from link</b>: paste a GitHub link to a <code>SKILL.md</code> file, to its folder, or to a whole repository. For a repository, DznInk lists its skills; tick the ones you want. Each is then shown in full, with its name and description (you can change both), before you <b>Add</b> or <b>Skip</b> it.</li><li><b>Add from this Mac</b>: lists the skills Claude Code already has on this computer (<code>~/.claude/skills</code>, and the skills of installed plugins), with a search box. Pick one, read it, and add it.</li><li>Only the skill's <code>SKILL.md</code> text is kept (up to 100 KB). Nothing in a skill runs: it is advice the agent reads, and it cannot change the agent's rules or give it other tools. Read what you add.</li><li>Each added skill has a switch to turn it <b>off</b> and on, and a menu with <b>Show text</b>, <b>Refresh</b> (fetch it again from where it came from, and show what changed) and <b>Remove</b>.</li></ul>
+        <p>To use an added skill, name it in the chat: <i>use the frontend-design skill for this landing page</i>. The agent also sees the list and may pick one by itself.</p>
+        <p><b>Who sees which skills</b>: skills you add reach the app's own chat. Claude Code and other agents connected through MCP see the eight built-in ones (they have their own skills on your computer).</p>
+        <h2 id="using-dznink-from-claude-code-or-another-agent-mcp">Using DznInk from Claude Code or another agent (MCP)</h2>
+        <p>DznInk runs an MCP server while it is open, so Claude Code (or any agent that speaks MCP) can build in it. You watch the work on the canvas as it happens.</p>
+        <h3>Connect Claude Code</h3>
+        <p>Open <b>Settings → AI → Claude Code</b> and press <b>Connect</b>. That adds DznInk to the Claude Code on this computer. Then, in a terminal:</p>
+        <pre><code>claude
+&gt; build a sign-in screen in DznInk</code></pre>
+        <p>DznInk must be open while the agent works.</p>
+        <h3>Connect another agent</h3>
+        <p>The button beside <b>Connect</b> copies the command, which has this shape:</p>
+        <pre><code>claude mcp add --transport http dznink http://127.0.0.1:7620/mcp --header "Authorization: Bearer &lt;token&gt;"</code></pre>
+        <p>For any other MCP client, use:</p>
+        <ul><li><b>URL</b>: <code>http://127.0.0.1:7620/mcp</code> (streamable HTTP). If 7620 is taken, DznInk uses the next free port up to 7629; the copied command always has the right one.</li><li><b>Header</b>: <code>Authorization: Bearer &lt;token&gt;</code>. The token is made once per install and kept in <code>~/Library/Application Support/DznInk/mcp-token</code> on a Mac.</li></ul>
+        <p>The server listens on this computer only.</p>
+        <h3>What an agent can do</h3>
+        <table><thead><tr><th>Tools</th><th>What they do</th></tr></thead><tbody><tr><td><code>list_files</code>, <code>open_file</code>, <code>new_file</code>, <code>save_file</code>, <code>close_file</code></td><td>Open files (each in a tab). With several open, every call names its <code>file</code>.</td></tr><tr><td><code>get_guide</code></td><td>How to write design JSX. Agents read it first.</td></tr><tr><td><code>get_design_context</code>, <code>set_design_context</code></td><td>Read and set the file's style guide.</td></tr><tr><td><code>get_skill</code></td><td>Read a built-in design skill.</td></tr><tr><td><code>build_screen</code>, <code>insert</code>, <code>update</code>, <code>delete</code>, <code>move</code></td><td>Build and change the design.</td></tr><tr><td><code>get_document</code>, <code>get_jsx</code>, <code>get_node</code>, <code>find</code>, <code>get_selection</code>, <code>select</code></td><td>Read the design back; see and set what is selected.</td></tr><tr><td><code>export_image</code></td><td>A picture of a screen or layer, so the agent can check its work.</td></tr><tr><td><code>list_pages</code>, <code>open_page</code>, <code>add_page</code>, <code>rename_page</code>, <code>delete_page</code></td><td>Pages.</td></tr><tr><td><code>undo</code>, <code>redo</code>, <code>set_variables</code>, <code>search_icons</code>, <code>list_fonts</code>, <code>zoom_to_fit</code></td><td>The rest.</td></tr></tbody></table>
+        <p>Point an outside agent at something by selecting it in DznInk: <code>get_selection</code> tells it what you selected. A layer you <b>Lock from the agent</b> (right-click, or ⇧⌘L) cannot be changed by any agent.</p>
+        <h2 id="working-on-the-canvas">Working on the canvas</h2>
+        <ul><li><b>Pan</b>: scroll, or drag the empty canvas. Space-drag pans from anywhere.</li><li><b>Zoom</b>: pinch or ⌘-scroll; ⌘= and ⌘-; ⌘1 or ⇧1 fits everything; ⌘2, ⇧2 or F zooms to the selection; ⌘0 is actual size.</li><li><b>Select</b>: click. Double-click goes deeper; ⌘-click picks the deepest layer; Esc selects the parent; Enter the first child; Tab the next one. ⇧-click or ⇧-drag a box to select several screens.</li><li><b>Layers</b> (⌘\): the layer list. Search by name, double-click to rename, drag to move, the eye hides a layer and the lock keeps agents from changing it.</li><li><b>Edit panel</b> (⌥⌘\): position, size, layout (row, column, gap, padding, alignment), text, opacity, radius, colour, one stroke and one shadow. Enter applies a field, Esc puts it back, the arrow keys step by 1 (10 with Shift).</li><li><b>Move and resize</b>: drag a screen to move it, or the selection's corners and edges to resize it. Edges snap to other layers; hold ⌘ to drag freely, ⇧ to keep proportions, Esc to give up. Right-click the empty canvas for snapping and the pixel grid.</li><li><b>Right-click a layer</b> for: Ask about this, Add to chat, Copy as PNG, SVG or JSX, Rename, Duplicate, Hide, Lock from the agent, Export, Zoom, Make a component, Delete.</li><li><b>Rename a screen</b>: double-click its name above it.</li></ul>
+        <h2 id="files-pages-and-export">Files, pages and export</h2>
+        <ul><li><b>Files</b>: each open file is a tab. ⌘N opens a Welcome tab, ⌘O opens a file, ⌘W closes a tab (asking about unsaved changes), ⌘S and ⇧⌘S save. A tab an agent is working in shows a spinning mark.</li><li><b>File types</b>: DznInk saves <code>.dzn</code>, which holds pages. It also opens <code>.pen</code> files (one page), and <b>imports Figma <code>.fig</code> files</b> into a new <code>.dzn</code> (⌘O and pick the <code>.fig</code>).</li><li><b>Pages</b>: tabs on the second line. Click to open, double-click to rename, right-click to rename or delete, <b>+</b> to add. ⌥⌘↑ and ⌥⌘↓ go to the previous and next page.</li><li><b>Export</b>: ⇧⌘E, right-click → Export, or <b>Export as PNG</b> in the edit panel. Copy a layer as PNG (⇧⌘C), SVG (⌥⌘C) or JSX from the right-click menu.</li><li><b>If the app closes unexpectedly</b>, unsaved changes are copied aside every few seconds, and the next start offers to restore them.</li></ul>
+        <h2 id="settings">Settings</h2>
+        <p>Open with the gear or ⌘,.</p>
+        <ul><li><b>Appearance</b>: System, Light or Dark.</li><li><b>AI → Claude</b>: your Anthropic API key for the chat. It is encrypted with the system keychain, shown only by its last four characters, and sent only to Anthropic. Without a key, the chat uses Claude Code's own sign-in.</li><li><b>AI → Claude Code</b>: <b>Connect</b> adds DznInk to Claude Code; the button beside it copies the command for other agents.</li><li><b>Skills</b>: the built-in skills, and the ones you add (see <a href="#design-skills">Design skills</a>).</li><li><b>About</b>: the version, <b>Check for updates</b> (it tells you when a new version is out and where to get it; it installs nothing), and <b>Support DznInk</b>.</li></ul>
+        <h2 id="keyboard-shortcuts">Keyboard shortcuts</h2>
+        <table><thead><tr><th></th><th>Mac</th><th>Windows and Linux</th></tr></thead><tbody><tr><td>Settings</td><td>⌘,</td><td>Ctrl+,</td></tr><tr><td>New tab, open, close tab</td><td>⌘N, ⌘O, ⌘W</td><td>Ctrl+N, Ctrl+O, Ctrl+W</td></tr><tr><td>Next and previous tab</td><td>⌃Tab, ⌃⇧Tab (or ⇧⌘], ⇧⌘[)</td><td>Ctrl+Tab, Ctrl+Shift+Tab</td></tr><tr><td>Save, save as</td><td>⌘S, ⇧⌘S</td><td>Ctrl+S, Ctrl+Shift+S</td></tr><tr><td>Undo, redo</td><td>⌘Z, ⇧⌘Z</td><td>Ctrl+Z, Ctrl+Shift+Z</td></tr><tr><td>Export selection as PNG</td><td>⇧⌘E</td><td>Ctrl+Shift+E</td></tr><tr><td>Copy as PNG, as SVG</td><td>⇧⌘C, ⌥⌘C</td><td>Ctrl+Shift+C, Ctrl+Alt+C</td></tr><tr><td>Duplicate, hide, lock from the agent</td><td>⌘D, ⇧⌘H, ⇧⌘L</td><td>Ctrl+D, Ctrl+Shift+H, Ctrl+Shift+L</td></tr><tr><td>Delete</td><td>⌫</td><td>Delete</td></tr><tr><td>Zoom in, out, fit, selection, actual size</td><td>⌘=, ⌘-, ⌘1, ⌘2, ⌘0</td><td>Ctrl+=, Ctrl+-, Ctrl+1, Ctrl+2, Ctrl+0</td></tr><tr><td>Layers, Design context, edit panel</td><td>⌘\, ⇧⌘\, ⌥⌘\</td><td>Ctrl+\, Ctrl+Shift+\, Ctrl+Alt+\</td></tr><tr><td>Conversation</td><td>⌥⌘A</td><td>Ctrl+Alt+A</td></tr><tr><td>Add the selection to the chat</td><td>⇧⌘A</td><td>Ctrl+Shift+A</td></tr><tr><td>Previous and next page</td><td>⌥⌘↑, ⌥⌘↓</td><td>Ctrl+Alt+Up, Ctrl+Alt+Down</td></tr><tr><td>Before and after an agent's changes</td><td>B</td><td>B</td></tr><tr><td>Zoom to selection</td><td>F</td><td>F</td></tr></tbody></table>
+        <h2 id="where-things-are-kept">Where things are kept</h2>
+        <p>On a Mac, in <code>~/Library/Application Support/DznInk/</code>:</p>
+        <ul><li><code>mcp-token</code>: the token MCP clients need.</li><li><code>skills/</code>: the skills you added, as Markdown files.</li><li>The API key, encrypted with the system keychain.</li><li>Copies of unsaved changes, until you save.</li></ul>
+        <p>Your designs are kept only in the files you save. DznInk sends nothing anywhere by itself: the chat talks to Anthropic through Claude Code, and the update check reads the latest version number from GitHub. The chat's conversations, including pictures you paste, are kept by Claude Code the way it keeps any conversation.</p>
+        <h2 id="when-something-goes-wrong">When something goes wrong</h2>
+        <ul><li><b>"DznInk Safe Storage" asks for your password</b>: macOS is asking whether DznInk may use its own keychain entry. Choose <b>Always Allow</b>. It asks again after an update, because the app is not signed yet.</li><li><b>"Claude Code is not installed on this computer"</b>: install <a href="https://claude.com/product/claude-code">Claude Code</a>, then ask again. If it is installed somewhere unusual, start DznInk with <code>DZNINK_CLAUDE</code> set to its path.</li><li><b>"Claude Code is not signed in"</b>: add an API key in Settings, or run <code>claude</code> in a terminal once and sign in.</li><li><b>"Anthropic did not accept the API key"</b>: check the key in Settings and that its account has credit.</li><li><b>"This conversation holds too many images"</b>: start a new conversation (the button in the message, or the pencil above the conversation).</li><li><b>An agent cannot connect</b>: DznInk must be open. Press <b>Connect</b> again (or copy the command again), since the port may have changed if 7620 was taken.</li><li><b>A request seems stuck</b>: press Stop. What was built stays, and ⌘Z takes it back.</li></ul>
+        <p>Problems and ideas: <a href="https://github.com/mo-fouad/dznink/issues">Issues</a>. Please say which system you are on and the version from Settings → About.</p>
+      </article>
+      <footer>
+        <a href="./">DznInk</a>
+        <a href="https://github.com/mo-fouad/dznink/releases">Releases</a>
+        <a href="https://github.com/mo-fouad/dznink/issues">Problems and ideas</a>
+      </footer>
+    </div>
+  </body>
+</html>
